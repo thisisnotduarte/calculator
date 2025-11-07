@@ -1,0 +1,89 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <ctype.h>
+
+int main(void) {
+    int option;
+    double num1, num2, result;
+    char again;
+
+    do {
+        // Exibe o menu
+        printf("===============================\n");
+        printf("   Simple Calculator\n");
+        printf("===============================\n");
+        printf("Select an operation:\n");
+        printf("1. Addition\n");
+        printf("2. Subtraction\n");
+        printf("3. Multiplication\n");
+        printf("4. Division\n");
+        printf("5. Exit\n");
+        printf("Option: ");
+
+        // Lê e valida a opção
+        if (scanf("%d", &option) != 1) {
+            printf("Invalid input. Please enter a number between 1 and 5.\n\n");
+            while (getchar() != '\n'); // limpa buffer
+            continue;
+        }
+
+        if (option == 5) {
+            printf("Thank you for using the calculator! See you next time.\n");
+            break;
+        }
+
+        if (option < 1 || option > 5) {
+            printf("Invalid option. Please enter a number between 1 and 5.\n\n");
+            continue;
+        }
+
+        // Solicita os dois números
+        printf("Enter the first number: ");
+        scanf("%lf", &num1);
+        printf("Enter the second number: ");
+        scanf("%lf", &num2);
+
+        // Executa a operação escolhida
+        switch (option) {
+            case 1:
+                result = num1 + num2;
+                printf("Result: %.2lf + %.2lf = %.2lf\n", num1, num2, result);
+                break;
+            case 2:
+                result = num1 - num2;
+                printf("Result: %.2lf - %.2lf = %.2lf\n", num1, num2, result);
+                break;
+            case 3:
+                result = num1 * num2;
+                printf("Result: %.2lf * %.2lf = %.2lf\n", num1, num2, result);
+                break;
+            case 4:
+                if (num2 == 0) {
+                    printf("Error: Division by zero is not allowed.\n");
+                } else {
+                    result = num1 / num2;
+                    printf("Result: %.2lf / %.2lf = %.2lf\n", num1, num2, result);
+                }
+                break;
+        }
+
+        // Pergunta se o usuário quer continuar
+        do {
+            printf("Do you want to perform another operation? (y/n): ");
+            scanf(" %c", &again);
+            again = tolower(again);
+
+            if (again != 'y' && again != 'n') {
+                printf("Invalid response. Please type 'y' for yes or 'n' for no.\n");
+            }
+        } while (again != 'y' && again != 'n');
+
+        if (again == 'y') {
+            system("clear || cls"); // limpa a tela (funciona em Windows e Linux)
+        }
+
+    } while (again == 'y');
+
+    printf("Thank you for using the calculator! See you next time.\n");
+    return 0;
+}
